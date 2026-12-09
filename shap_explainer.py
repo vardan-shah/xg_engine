@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from xgboost import XGBClassifier
 # Import your functions from the previous scripts
 from data_loader import load_world_cup_shots
-from xg_model import engineer_xg_features
+from xg_model import engineer_xg_features, FEATURES
 
 def explain_model_brain():
     print("Fetching data and training XGBoost model...")
@@ -11,8 +11,7 @@ def explain_model_brain():
     df = load_world_cup_shots()
     df = engineer_xg_features(df)
     
-    features = ['distance_to_goal', 'angle_to_goal', 'is_header']
-    X = df[features]
+    X = df[FEATURES]
     y = df['is_goal']
     
     # Train the model on all data for the visualization
