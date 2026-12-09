@@ -39,7 +39,7 @@ def load_world_cup_shots():
     # 2. Select only the columns we need for our ML Feature Matrix
     keep_cols = [
         'match_id', 'player', 'team', 'minute', 
-        'x', 'y', 'shot_body_part', 'shot_outcome', 'shot_statsbomb_xg'
+        'x', 'y', 'shot_body_part', 'shot_type', 'shot_outcome', 'shot_statsbomb_xg'
     ]
     
     # Filter safely

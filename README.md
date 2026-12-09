@@ -44,13 +44,24 @@ The application is built as an interactive Streamlit dashboard suitable for expl
 
 ## Expected Goals (xG) Model
 
-- Engineers football-specific spatial features:
-  - Distance to goal
-  - Shot angle
+- Engineers football-specific features:
+  - Distance to goal (StatsBomb pitch units, which StatsBomb defines as yards)
+  - Shot angle: the true angle between the two posts as seen from the shot, so tight-angle shots score low
   - Header indicator
-- Trains an XGBoost classifier on FIFA World Cup shot events
+  - Penalty indicator, since in-game penalties convert far more often than open play from the same spot
+- Trains an XGBoost classifier on all 1,453 non-shootout shots from the 2022 FIFA World Cup
 - Generates xG probabilities for every shot
-- Uses a stratified train/test split for evaluation
+- Uses a stratified 80/20 train/test split for evaluation, and benchmarks against StatsBomb's own xG on the same held-out shots
+
+### Model performance
+
+| Model | Test AUC (291 held-out shots) |
+|---|---|
+| This model (distance, true angle, header, penalty) | **0.805** |
+| Earlier version (lateral offset instead of angle, no penalty flag) | 0.770 |
+| StatsBomb's own xG (benchmark) | 0.865 |
+
+StatsBomb's model uses many more inputs (defender and goalkeeper positions, shot technique, assist type), so the gap is expected. The test set holds only 34 goals, so these figures move by a few points between runs on different splits. The dashboard shows xG for every shot from a model fitted on the training split, so its per-player totals are partly in-sample.
 
 ---
 
